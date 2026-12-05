@@ -1,0 +1,32 @@
+server:
+  port: ${APP_PORT:8081}
+  servlet:
+    session:
+      cookie:
+        name: SESSION_${APP_NAME:app1}
+
+app:
+  name: ${APP_NAME:app1}
+  project-id: ${ZITADEL_PROJECT_ID}
+
+spring:
+  security:
+    oauth2:
+      client:
+        registration:
+          zitadel:
+            client-id: ${CLIENT_ID}
+            client-authentication-method: none
+            authorization-grant-type: authorization_code
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+            scope:
+              - openid
+              - profile
+              - email
+              - urn:zitadel:iam:org:project:id:${ZITADEL_PROJECT_ID}:aud
+        provider:
+          zitadel:
+            issuer-uri: ${ZITADEL_ISSUER:http://localhost:8080}
+      resourceserver:
+        jwt:
+          issuer-uri: ${ZITADEL_ISSUER:http://localhost:8080}
